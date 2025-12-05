@@ -1,0 +1,35 @@
+                     ┌──────────────────────────┐
+                     │        User (Browser)    │
+                     │  Streamlit Web Interface │
+                     └──────────────┬───────────┘
+                                    │
+                          HTTP Request (Prompt)
+                                    │
+                                    ▼
+                     ┌──────────────────────────┐
+                     │      Streamlit Frontend  │
+                     │        app.py (8501)     │
+                     │ Sends prompt to backend  │
+                     └──────────────┬───────────┘
+                                    │ POST /generate
+                                    ▼
+                     ┌──────────────────────────┐
+                     │        FastAPI API       │
+                     │       main.py (8000)     │
+                     │ Receives prompt          │
+                     │ Calls Groq Llama model   │
+                     └──────────────┬───────────┘
+                                    │ Groq API call
+                                    ▼
+                     ┌──────────────────────────┐
+                     │       Groq Cloud API      │
+                     │   Llama 3.3 70B Model     │
+                     │ Generates answer          │
+                     └──────────────┬───────────┘
+                                    │
+                         Returns JSON response
+                                    ▼
+                     ┌──────────────────────────┐
+                     │ Streamlit displays result │
+                     │   AI Coding Assistant     │
+                     └──────────────────────────┘
